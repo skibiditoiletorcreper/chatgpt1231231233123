@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft Item Shop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="nav__brand">
+          <span class="nav__logo">A</span>
+          <div>
+            <strong>Anarchia Shop</strong>
+            <span class="nav__tag">item shop</span>
+          </div>
+        </div>
+        <div class="nav__links">
+          <a href="#shop">Sklep</a>
+          <a href="#orders">Zamówienia</a>
+          <a href="#panel">Panel</a>
+        </div>
+        <div class="nav__actions">
+          <button class="btn btn--ghost" data-open-login="user">Zaloguj</button>
+          <button class="btn" data-open-login="admin">Panel admina</button>
+        </div>
+      </nav>
+
+      <div class="hero__content">
+        <p class="hero__tag">Największa anarchia w Polsce</p>
+        <h1>Sklep serwera Anarchia</h1>
+        <p>
+          Odbieraj rangi, paczki i klucze bezpośrednio w grze. Wszystko działa
+          błyskawicznie po zakupie. Zaloguj się jako gracz lub admin, aby
+          zarządzać zamówieniami.
+        </p>
+        <div class="hero__cta">
+          <button class="btn" data-open-login="user">Zaloguj gracza</button>
+          <button class="btn btn--ghost" data-open-login="admin">
+            Zaloguj admina
+          </button>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <span class="stat__label">IP serwera</span>
+            <span class="stat__value">play.anarchia.gg</span>
+          </div>
+          <div>
+            <span class="stat__label">Wersja</span>
+            <span class="stat__value">1.20+</span>
+          </div>
+          <div>
+            <span class="stat__label">Online</span>
+            <span class="stat__value">612 graczy</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__panel">
+        <div class="panel panel--floating">
+          <h3>Promocja tygodnia</h3>
+          <p>Pakiet Legend + 50 kluczy premium -20%</p>
+          <button class="btn btn--ghost">Sprawdź ofertę</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" id="panel">
+        <div class="panel__header">
+          <h2>Stan konta</h2>
+          <div id="sessionStatus" class="badge">Nie zalogowano</div>
+        </div>
+        <div class="panel__body session">
+          <div>
+            <p id="sessionMessage">
+              Zaloguj się, aby składać zamówienia lub zarządzać nimi w panelu
+              admina.
+            </p>
+          </div>
+          <button id="logoutBtn" class="btn btn--danger" disabled>
+            Wyloguj
+          </button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="panel" id="shop">
+          <div class="panel__header">
+            <h2>Przedmioty w sklepie</h2>
+            <span class="badge badge--info">Widok gracza</span>
+          </div>
+          <div class="panel__body">
+            <div id="itemList" class="item-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="orderSection">
+          <div class="panel__header">
+            <h2>Twoje zamówienia</h2>
+            <span class="badge badge--success">Panel admina</span>
+          </div>
+          <div class="panel__body">
+            <div class="order-toolbar">
+              <div>
+                <p class="muted">
+                  Admin może usuwać lub oznaczać zamówienia jako zrealizowane.
+                </p>
+              </div>
+              <button id="clearOrdersBtn" class="btn btn--ghost" disabled>
+                Usuń wszystkie
+              </button>
+            </div>
+            <div id="orderList" class="order-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="loginModal" class="modal" aria-hidden="true">
+      <div class="modal__content" role="dialog" aria-modal="true">
+        <div class="modal__header">
+          <h3 id="loginTitle">Logowanie</h3>
+          <button class="icon-btn" id="closeModal" aria-label="Zamknij">
+            ✕
+          </button>
+        </div>
+        <form id="loginForm" class="modal__body">
+          <label>
+            Nick lub email
+            <input type="text" name="username" placeholder="np. Steve" required />
+          </label>
+          <label>
+            Hasło
+            <input type="password" name="password" placeholder="••••••" required />
+          </label>
+          <p class="muted" id="loginHint"></p>
+          <button class="btn" type="submit">Zaloguj</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
